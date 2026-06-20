@@ -1,0 +1,20 @@
+{
+  "stage": "test",
+  "sections": {
+    "inicio": {
+      "title": "ALFERNZ QA",
+      "subtitle": "Ambiente de calidad para validar integraciones.",
+      "ctaPrimary": "Solicitar demo",
+      "ctaSecondary": "Explorar roadmap"
+    },
+    "servicios": [
+      {
+        "name": "Validaciones End-to-End",
+        "description": "Pruebas de regresión para pipelines IaC."
+      }
+    ],
+    "equipo": [
+      { "name": "Equipo QA", "role": "Test Engineers" }
+    ]
+  }
+}

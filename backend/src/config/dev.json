@@ -1,0 +1,25 @@
+{
+  "stage": "dev",
+  "sections": {
+    "inicio": {
+      "title": "ALFERNZ · Estrategia en la nube",
+      "subtitle": "Facilitamos la modernización cloud en Perú y LATAM.",
+      "ctaPrimary": "Agendar sesión",
+      "ctaSecondary": "Ver servicios"
+    },
+    "servicios": [
+      {
+        "name": "Arquitectura y Roadmap Cloud",
+        "description": "Definimos fundaciones multi-cloud listas para auditar en menos de 4 semanas."
+      },
+      {
+        "name": "Cloud Ops 24/7",
+        "description": "Operación gestionada con squads SRE y tableros FinOps."
+      }
+    ],
+    "equipo": [
+      { "name": "Alexis Alfaro", "role": "CEO" },
+      { "name": "Kimberly Fernández", "role": "Product Manager" }
+    ]
+  }
+}

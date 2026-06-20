@@ -1,0 +1,113 @@
+<!-- Floating Chat Widget - ALFERNZ AI Assistant -->
+
+<!-- Chat Toggle FAB Button -->
+<button
+  type="button"
+  class="chat-fab"
+  [class.chat-fab--open]="isOpen()"
+  (click)="toggleChat()"
+  [attr.aria-label]="language() === 'es' ? 'Abrir chat con asistente IA' : 'Open AI assistant chat'"
+  id="chat-fab-toggle">
+  <i class="bi" [ngClass]="isOpen() ? 'bi-x-lg' : 'bi-chat-dots-fill'"></i>
+  @if (!isOpen() && !hasInteracted()) {
+    <span class="chat-fab__badge">1</span>
+  }
+</button>
+
+<!-- Chat Window -->
+@if (isOpen()) {
+  <div class="chat-window" id="chat-window">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header__avatar">
+        <i class="bi bi-robot"></i>
+        <span class="chat-header__status-dot"></span>
+      </div>
+      <div class="chat-header__info">
+        <span class="chat-header__name">ALFERNZ AI</span>
+        <span class="chat-header__status">
+          {{ language() === 'es' ? 'Asistente virtual de consultoría cloud' : 'Virtual cloud consulting assistant' }}
+        </span>
+      </div>
+      <button type="button" class="chat-header__close" (click)="toggleChat()" aria-label="Close chat">
+        <i class="bi bi-dash-lg"></i>
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages" id="chat-messages-area">
+      @for (msg of messages(); track $index) {
+        <div class="chat-bubble" [ngClass]="msg.role === 'user' ? 'chat-bubble--user' : 'chat-bubble--bot'">
+          @if (msg.role === 'bot') {
+            <div class="chat-bubble__avatar">
+              <i class="bi bi-robot"></i>
+            </div>
+          }
+          <div class="chat-bubble__content">
+            <p class="chat-bubble__text">{{ msg.text }}</p>
+            <span class="chat-bubble__time">{{ msg.time }}</span>
+          </div>
+        </div>
+      }
+
+      @if (isTyping()) {
+        <div class="chat-bubble chat-bubble--bot">
+          <div class="chat-bubble__avatar">
+            <i class="bi bi-robot"></i>
+          </div>
+          <div class="chat-bubble__content">
+            <div class="chat-typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Quick Suggestions (shown when no messages from user yet) -->
+    @if (!hasInteracted()) {
+      <div class="chat-suggestions">
+        <button type="button" class="chat-suggestion-chip" (click)="sendQuickMessage(language() === 'es' ? '¿Qué servicios de AWS ofrecen?' : 'What AWS services do you offer?')">
+          <i class="bi bi-cloud-fill text-aws"></i>
+          {{ language() === 'es' ? 'Servicios AWS' : 'AWS Services' }}
+        </button>
+        <button type="button" class="chat-suggestion-chip" (click)="sendQuickMessage(language() === 'es' ? '¿Cómo migro a Azure?' : 'How do I migrate to Azure?')">
+          <i class="bi bi-microsoft text-azure"></i>
+          {{ language() === 'es' ? 'Migrar a Azure' : 'Migrate to Azure' }}
+        </button>
+        <button type="button" class="chat-suggestion-chip" (click)="sendQuickMessage(language() === 'es' ? '¿Qué es FinOps?' : 'What is FinOps?')">
+          <i class="bi bi-cash-coin"></i>
+          {{ language() === 'es' ? '¿Qué es FinOps?' : 'What is FinOps?' }}
+        </button>
+      </div>
+    }
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <input
+        type="text"
+        class="chat-input"
+        [placeholder]="language() === 'es' ? 'Escribe tu pregunta...' : 'Type your question...'"
+        [(ngModel)]="userInput"
+        (keydown.enter)="sendMessage()"
+        [disabled]="isTyping()"
+        id="chat-input-field"
+        autocomplete="off" />
+      <button
+        type="button"
+        class="chat-send-btn"
+        (click)="sendMessage()"
+        [disabled]="isTyping() || !userInput.trim()"
+        id="chat-send-btn">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="chat-footer">
+      <span>{{ language() === 'es' ? 'Impulsado por' : 'Powered by' }} <strong>ALFERNZ AI</strong></span>
+    </div>
+  </div>
+}

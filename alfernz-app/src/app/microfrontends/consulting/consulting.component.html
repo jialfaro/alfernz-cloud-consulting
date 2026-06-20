@@ -1,0 +1,616 @@
+@if (language() === 'es') {
+  <!-- Hero Section -->
+  <section id="inicio" class="hero section dark-background position-relative overflow-hidden">
+    <div class="grid-bg-overlay"></div>
+    <div class="scanline"></div>
+    <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+    <div class="container position-relative" style="z-index: 10;">
+      <div class="row justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-xl-8 col-lg-9">
+          <p class="text-uppercase small mb-2 fw-semibold text-white-50">ALFERNZ · Estrategia en la nube</p>
+          <h2>Arquitectura Cloud Inteligente para empresas de alto crecimiento<span>.</span></h2>
+          <p>Creamos planes de adopción cloud que combinan gobierno, observabilidad y automatización FinOps. Integramos AWS, Azure y Google Cloud para que TI entregue valor al negocio en semanas, no en meses.</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+            <a class="btn btn-primary px-4" href="#contacto">Agendar una llamada</a>
+            <a class="btn btn-outline-light px-4" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="icon-box">
+            <i class="bi bi-binoculars"></i>
+            <h3><a href="">Evaluación &amp; Roadmap Cloud</a></h3>
+            <p class="mb-0">Assessment técnico/financiero en 2 semanas para priorizar quick wins.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="icon-box">
+            <i class="bi bi-bullseye"></i>
+            <h3><a href="">Migración guiada</a></h3>
+            <p class="mb-0">Fábrica de migración con landing zones y automatización CI/CD.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="icon-box">
+            <i class="bi bi-fullscreen-exit"></i>
+            <h3><a href="">Arquitectura &amp; Optimización</a></h3>
+            <p class="mb-0">Blueprints resilientes, observabilidad unificada y prácticas FinOps.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="icon-box">
+            <i class="bi bi-card-list"></i>
+            <h3><a href="">Seguridad &amp; Cumplimiento</a></h3>
+            <p class="mb-0">Zero Trust, posture management y cumplimiento regulatorio.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="700">
+          <div class="icon-box">
+            <i class="bi bi-gem"></i>
+            <h3><a href="">Operación continua</a></h3>
+            <p class="mb-0">SRE 24/7, mejora de costos y squads especializados bajo demanda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Hero Section -->
+
+  <!-- Multi-Cloud interactive ecosystem section -->
+  <section id="cloud-ecosystem" class="cloud-ecosystem-section section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Consultoría Multi-Cloud</h2>
+      <p>Especialización AWS, Azure y Google Cloud</p>
+    </div>
+
+    <div class="container">
+      <div class="row justify-content-center mb-5" data-aos="fade-up">
+        <div class="col-lg-8 text-center">
+          <div class="cloud-tab-nav d-flex justify-content-center gap-3 flex-wrap">
+            <button type="button" class="cloud-tab-btn aws-btn" [class.active]="activeCloud() === 'aws'" (click)="setCloud('aws')">
+              <i class="bi bi-cloud-fill"></i> AWS
+            </button>
+            <button type="button" class="cloud-tab-btn azure-btn" [class.active]="activeCloud() === 'azure'" (click)="setCloud('azure')">
+              <i class="bi bi-microsoft"></i> Microsoft Azure
+            </button>
+            <button type="button" class="cloud-tab-btn gcp-btn" [class.active]="activeCloud() === 'gcp'" (click)="setCloud('gcp')">
+              <i class="bi bi-google"></i> Google Cloud
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center justify-content-between g-5" data-aos="fade-up" data-aos-delay="100">
+        @if (activeCloud() === 'aws') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-aws mb-3">AWS Partner Network</div>
+            <h3 class="mb-3 text-aws font-weight-bold">Amazon Web Services: Liderazgo y Escalabilidad Global</h3>
+            <p>Ayudamos a modernizar e implementar aplicaciones con la nube más madura del mercado. Optimizamos costes mediante FinOps, automatizamos infraestructuras complejas mediante Terraform e implementamos plataformas de computación sin servidor (Serverless) y arquitecturas resilientes multi-zona.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>Modernización de Aplicaciones:</strong> AWS Lambda, ECS y EKS (Kubernetes).</li>
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>Databases & Analytics:</strong> RDS, Aurora, DynamoDB y Amazon Redshift.</li>
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>Infraestructura como Código (IaC):</strong> Terraform y AWS CDK.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-aws mt-4">Estrategia AWS</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card aws-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-cloud-arrow-up-fill display-1 text-aws mb-4 d-block"></i>
+              <div class="h5 text-white">AWS Cloud Architecture</div>
+              <p class="text-white-50 small">Diseños alineados con el "AWS Well-Architected Framework" para máxima fiabilidad y costes controlados.</p>
+            </div>
+          </div>
+        }
+
+        @if (activeCloud() === 'azure') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-azure mb-3">Microsoft Solutions Partner</div>
+            <h3 class="mb-3 text-azure font-weight-bold">Microsoft Azure: Integración Híbrida y Soluciones Enterprise</h3>
+            <p>Conectamos tu infraestructura local directamente con Azure. Diseñamos planes de migración de Active Directory, base de datos SQL Server e implementamos arquitecturas modernas basadas en Azure Kubernetes Service (AKS) e integración nativa con Office 365 y herramientas de colaboración corporativa.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Enterprise Híbrido:</strong> Azure Arc, VPNs dedicadas y migración ExpressRoute.</li>
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Contenedores y Serverless:</strong> Azure Kubernetes Service (AKS) y Azure Functions.</li>
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Inteligencia de Datos:</strong> Azure Synapse, Cosmos DB y Power BI.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-azure mt-4">Estrategia Azure</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card azure-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-microsoft display-1 text-azure mb-4 d-block"></i>
+              <div class="h5 text-white">Azure Hybrid Cloud</div>
+              <p class="text-white-50 small">Gobierno integral y cumplimiento normativo óptimo para sectores financieros e industriales regulados.</p>
+            </div>
+          </div>
+        }
+
+        @if (activeCloud() === 'gcp') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-gcp mb-3">Google Cloud Partner</div>
+            <h3 class="mb-3 text-gcp font-weight-bold">Google Cloud Platform: Big Data, Inteligencia Artificial e Innovación</h3>
+            <p>Llevamos tus datos al siguiente nivel con las mejores herramientas analíticas del mercado. Implementamos lagos de datos corporativos con BigQuery, orquestación nativa de Kubernetes con GKE y desarrollo ágil con Cloud Run. Habilitamos soluciones de IA Generativa mediante Vertex AI.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Analítica Avanzada:</strong> BigQuery, Dataproc y Google Data Studio / Looker.</li>
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Inteligencia Artificial:</strong> Vertex AI, AutoML y APIs de lenguaje natural.</li>
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Contenedores Modernos:</strong> Google Kubernetes Engine (GKE) y Cloud Run.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-gcp mt-4">Estrategia Google Cloud</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card gcp-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-google display-1 text-gcp mb-4 d-block"></i>
+              <div class="h5 text-white">GCP Big Data & AI</div>
+              <p class="text-white-50 small">Automatización inteligente y orquestación ágil para convertir datos en decisiones reales del negocio.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="acerca" class="about section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Acerca de</h2>
+        <p>Acerca de ALFERNZ</p>
+      </div>
+      <div class="row gy-4">
+        <div class="col-lg-6 order-1 order-lg-2">
+          <img src="assets/img/about.jpg" class="img-fluid" alt="">
+        </div>
+        <div class="col-lg-6 order-2 order-lg-1 content">
+          <p class="fst-italic">
+            En ALFERNZ combinamos estrategia, ingeniería y gestión del cambio para que los equipos adopten la nube con confianza. Diseñamos arquitecturas multi-cloud, automatizamos el despliegue de plataformas críticas y transferimos conocimiento para que tu operación quede lista desde el día uno.
+          </p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check2-all"></i> <span><b>Nuestra misión:</b><br>Impulsar modelos de negocio más ágiles mediante plataformas cloud seguras, observables y medibles.</span></li>
+            <li><i class="bi bi-check2-all"></i> <span><b>Nuestra visión:</b><br>Ser el socio de referencia para empresas latinoamericanas que buscan escalar digitalmente sin improvisar.</span></li>
+            <li>
+              <i class="bi bi-check2-all"></i> 
+              <span><b>¿Por qué ALFERNZ?</b><br>
+                <ul class="ps-3">
+                  <li><i class="bi bi-cloud-check"></i>Más de 10 años entregando programas de migración y modernización en banca, seguros, retail y sector público.</li>
+                  <li><i class="bi bi-cloud-check"></i>Certificaciones oficiales en AWS, Azure y GCP, además de alianzas con Datadog, HashiCorp y MongoDB.</li>
+                  <li><i class="bi bi-cloud-check"></i>Modelos de trabajo co-creados con tus equipos: talleres ejecutivos, squads híbridos y centros de excelencia.</li>
+                  <li><i class="bi bi-cloud-check"></i>Servicio integral: descubrimiento, diseño, implementación, operación SRE y optimización FinOps.</li>
+                </ul>
+              </span>
+            </li>
+            <li><i class="bi bi-check2-all"></i> <span><b>Impacto comprobado:</b><br>Disponibilidad +99.95 %, reducción de costos operativos hasta 32 % y más de 2.5 millones de usuarios finales servidos por las plataformas que operamos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section><!-- /About Section -->
+
+  <!-- Services Section -->
+  <section id="servicios" class="services section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Servicios</h2>
+      <p>Soluciones end-to-end para planear, construir y operar tu plataforma cloud.</p>
+    </div>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-bezier2"></i></div>
+            <h3>Arquitectura &amp; Roadmap Cloud</h3>
+            <p>Workshops con negocio y TI para definir casos de uso, dependencias y un plan de adopción priorizado por impacto/viabilidad.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-cloud-arrow-up"></i></div>
+            <h3>Migración y Modernización</h3>
+            <p>Evaluamos workloads, automatizamos pipelines IaC y ejecutamos migraciones lift &amp; shift, refactorización o contenedores.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-headset"></i></div>
+            <h3>Cloud Ops 24/7</h3>
+            <p>Operación gestionada con squads SRE, monitoreo unificado, runbooks automatizados y respuesta a incidentes en minutos.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-diagram-3"></i></div>
+            <h3>Plataformas de datos &amp; IA</h3>
+            <p>Construimos lagos de datos, mallas y feature stores listos para analítica avanzada, modelos de ML y automatización MLOps.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-cash-coin"></i></div>
+            <h3>FinOps &amp; Cost Management</h3>
+            <p>Gobernanza financiera, compromisos RIs/Savings Plans, optimización automática y capacitación de equipos financieros.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-shield-lock"></i></div>
+            <h3>Seguridad &amp; Cumplimiento</h3>
+            <p>Evaluaciones de posture, automatización de controles, respuesta a amenazas y soporte en auditorías regulatorias.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Services Section -->
+
+  <!-- Call To Action Section -->
+  <section id="call-to-action" class="call-to-action section dark-background">
+    <img src="assets/img/cta-bg.jpg" alt="">
+    <div class="container">
+      <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
+        <div class="col-xl-10">
+          <div class="text-center">
+            <h3>Agenda un Cloud Discovery gratuito</h3>
+            <p>En 45 minutos revisamos el estado actual de tu plataforma, identificamos brechas tecnológicas y te compartimos un playbook con los próximos pasos recomendados.</p>
+            <a class="cta-btn" href="#contacto">Quiero hablar con un experto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Call To Action Section -->
+
+  <!-- Portfolio Section -->
+  <section id="portafolio" class="portfolio section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Portafolio</h2>
+      <p>Caso reales de modernización, automatización y experiencias digitales construidas con nuestros clientes.</p>
+    </div>
+    <div class="container">
+      <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+        <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+          <li data-filter="*" class="filter-active">Todos</li>
+          <li data-filter=".filter-app">Aplicaciones</li>
+          <li data-filter=".filter-product">Productos</li>
+          <li data-filter=".filter-branding">Branding</li>
+        </ul>
+        <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Vecino Digital Miraflores">
+            <div class="portfolio-info">
+              <h4>Vecino Digital Miraflores</h4>
+              <p>App ciudadana para programar recojo de residuos y pagar tributos.</p>
+              <a href="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" title="Vecino Digital Miraflores" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Kioskos SUNAT Express">
+            <div class="portfolio-info">
+              <h4>Kioskos SUNAT Express</h4>
+              <p>Terminales autoservicio para emitir RUC y constancias tributarias.</p>
+              <a href="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" title="Kioskos SUNAT Express" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Marca Cusco 365">
+            <div class="portfolio-info">
+              <h4>Marca Cusco 365</h4>
+              <p>Sistema visual y campaña para la Dirección Regional de Turismo.</p>
+              <a href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" title="Marca Cusco 365" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Portfolio Section -->
+
+  <!-- Stats Section -->
+  <section id="stats" class="stats section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row gy-4 align-items-center justify-content-between">
+        <div class="col-lg-5">
+          <img src="assets/img/stats-img.jpg" alt="" class="img-fluid">
+        </div>
+        <div class="col-lg-6">
+          <h3 class="fw-bold fs-2 mb-3">Resultados medibles con foco en el negocio</h3>
+          <p>Nos involucramos desde la estrategia hasta la operación continua. Cada iniciativa tiene métricas compartidas y tableros en tiempo real para que tus stakeholders conozcan el avance técnico y financiero.</p>
+          <div class="row gy-4">
+            <div class="col-lg-6">
+              <div class="stats-item d-flex">
+                <i class="bi bi-emoji-smile flex-shrink-0"></i>
+                <div>
+                  <span class="fw-bold text-dark fs-3">48+</span>
+                  <p><strong>Transformaciones cloud</strong> <span>en banca, seguros y retail.</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="stats-item d-flex">
+                <i class="bi bi-journal-richtext flex-shrink-0"></i>
+                <div>
+                  <span class="fw-bold text-dark fs-3">120+</span>
+                  <p><strong>Workloads modernizados</strong> <span>en producción.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Stats Section -->
+
+  <!-- Contact Section -->
+  <section id="contacto" class="contact section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Contacto</h2>
+      <p>Contáctanos</p>
+    </div>
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-geo-alt flex-shrink-0"></i>
+            <div>
+              <h3>Dirección</h3>
+              <p>AAHH. Las Lomas Mz E1 Lote 02, Ventanilla, Perú</p>
+            </div>
+          </div>
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <i class="bi bi-telephone flex-shrink-0"></i>
+            <div>
+              <h3>Llámanos</h3>
+              <p>+51 974 221 535</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <form class="php-email-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate data-aos="fade-up" data-aos-delay="200">
+            <div class="row gy-4">
+              <div class="col-md-6">
+                <input type="text" formControlName="name" class="form-control" placeholder="Tu Nombre" [ngClass]="{'is-invalid': isContactControlInvalid('name')}">
+                <div class="invalid-feedback d-block" *ngIf="isContactControlInvalid('name')">Ingresa tu nombre.</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" formControlName="email" class="form-control" placeholder="Tu Correo" [ngClass]="{'is-invalid': isContactControlInvalid('email')}">
+                <div class="invalid-feedback d-block" *ngIf="isContactControlInvalid('email')">Ingresa un correo válido.</div>
+              </div>
+              <div class="col-md-12">
+                <input type="text" formControlName="subject" class="form-control" placeholder="Asunto" [ngClass]="{'is-invalid': isContactControlInvalid('subject')}">
+                <div class="invalid-feedback d-block" *ngIf="isContactControlInvalid('subject')">Describe el motivo.</div>
+              </div>
+              <div class="col-md-12">
+                <textarea formControlName="message" class="form-control" rows="6" placeholder="Mensaje" [ngClass]="{'is-invalid': isContactControlInvalid('message')}"></textarea>
+                <div class="invalid-feedback d-block" *ngIf="isContactControlInvalid('message')">El mensaje debe tener al menos 10 caracteres.</div>
+              </div>
+              <div class="col-md-12 text-center">
+                <div class="loading" [class.d-block]="contactState === 'loading'">Cargando</div>
+                <div class="error-message" [class.d-block]="contactState === 'error'">{{ contactMessage }}</div>
+                <div class="sent-message" [class.d-block]="contactState === 'success'">{{ contactMessage || 'Mensaje enviado correctamente.' }}</div>
+                <button type="submit" [disabled]="contactState === 'loading'">Enviar Mensaje</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section><!-- /Contact Section -->
+} @else {
+  <!-- English Version -->
+  <section id="home" class="hero section dark-background position-relative overflow-hidden">
+    <div class="grid-bg-overlay"></div>
+    <div class="scanline"></div>
+    <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+    <div class="container position-relative" style="z-index: 10;">
+      <div class="row justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-xl-8 col-lg-9">
+          <p class="text-uppercase small mb-2 fw-semibold text-white-50">ALFERNZ · Cloud strategy</p>
+          <h2>Intelligent cloud architecture for high-growth companies<span>.</span></h2>
+          <p>We design cloud adoption paths that blend governance, observability, and FinOps automation. Our teams orchestrate AWS, Azure, and Google Cloud so IT delivers measurable value in weeks.</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+            <a class="btn btn-primary px-4" href="#contact">Book a call</a>
+            <a class="btn btn-outline-light px-4" href="#services">See services</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="icon-box">
+            <i class="bi bi-binoculars"></i>
+            <h3><a href="">Assessment &amp; Roadmap</a></h3>
+            <p class="mb-0">Technical and financial assessment in two weeks to prioritize quick wins.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="icon-box">
+            <i class="bi bi-bullseye"></i>
+            <h3><a href="">Guided migration</a></h3>
+            <p class="mb-0">Migration factory with landing zones and automated CI/CD.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="icon-box">
+            <i class="bi bi-fullscreen-exit"></i>
+            <h3><a href="">Architecture &amp; Optimization</a></h3>
+            <p class="mb-0">Resilient blueprints, unified observability, and FinOps practices.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="icon-box">
+            <i class="bi bi-card-list"></i>
+            <h3><a href="">Security &amp; Compliance</a></h3>
+            <p class="mb-0">Zero Trust, posture management, and regulatory alignment.</p>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="700">
+          <div class="icon-box">
+            <i class="bi bi-gem"></i>
+            <h3><a href="">Continuous operation</a></h3>
+            <p class="mb-0">24/7 SRE, cost improvements, and on-demand expert squads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Cloud interactive ecosystem section - English -->
+  <section id="cloud-ecosystem-en" class="cloud-ecosystem-section section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Multi-Cloud Consulting</h2>
+      <p>AWS, Azure, and Google Cloud Specialization</p>
+    </div>
+
+    <div class="container">
+      <div class="row justify-content-center mb-5" data-aos="fade-up">
+        <div class="col-lg-8 text-center">
+          <div class="cloud-tab-nav d-flex justify-content-center gap-3 flex-wrap">
+            <button type="button" class="cloud-tab-btn aws-btn" [class.active]="activeCloud() === 'aws'" (click)="setCloud('aws')">
+              <i class="bi bi-cloud-fill"></i> AWS
+            </button>
+            <button type="button" class="cloud-tab-btn azure-btn" [class.active]="activeCloud() === 'azure'" (click)="setCloud('azure')">
+              <i class="bi bi-microsoft"></i> Microsoft Azure
+            </button>
+            <button type="button" class="cloud-tab-btn gcp-btn" [class.active]="activeCloud() === 'gcp'" (click)="setCloud('gcp')">
+              <i class="bi bi-google"></i> Google Cloud
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center justify-content-between g-5" data-aos="fade-up" data-aos-delay="100">
+        @if (activeCloud() === 'aws') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-aws mb-3">AWS Partner Network</div>
+            <h3 class="mb-3 text-aws font-weight-bold">Amazon Web Services: Leadership and Global Scalability</h3>
+            <p>We help you modernize and implement applications using the most mature cloud on the market. We optimize costs through FinOps, automate complex infrastructure with Terraform, and implement serverless computing platforms and resilient multi-zone architectures.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>App Modernization:</strong> AWS Lambda, ECS, and EKS (Kubernetes).</li>
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>Databases & Analytics:</strong> RDS, Aurora, DynamoDB, and Amazon Redshift.</li>
+              <li><i class="bi bi-check-circle-fill text-aws me-2"></i> <strong>Infrastructure as Code (IaC):</strong> Terraform and AWS CDK.</li>
+            </ul>
+            <a href="#contact" class="btn btn-aws mt-4">AWS Strategy</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card aws-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-cloud-arrow-up-fill display-1 text-aws mb-4 d-block"></i>
+              <div class="h5 text-white">AWS Cloud Architecture</div>
+              <p class="text-white-50 small">Designs aligned with the "AWS Well-Architected Framework" for maximum reliability and controlled costs.</p>
+            </div>
+          </div>
+        }
+
+        @if (activeCloud() === 'azure') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-azure mb-3">Microsoft Solutions Partner</div>
+            <h3 class="mb-3 text-azure font-weight-bold">Microsoft Azure: Hybrid Integration and Enterprise Solutions</h3>
+            <p>We connect your local infrastructure directly with Azure. We design migration plans for Active Directory, SQL Server databases, and implement modern architectures based on Azure Kubernetes Service (AKS) and native integration with Office 365 and enterprise collaboration tools.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Hybrid Enterprise:</strong> Azure Arc, dedicated VPNs, and ExpressRoute migration.</li>
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Containers & Serverless:</strong> Azure Kubernetes Service (AKS) and Azure Functions.</li>
+              <li><i class="bi bi-check-circle-fill text-azure me-2"></i> <strong>Data Intelligence:</strong> Azure Synapse, Cosmos DB, and Power BI.</li>
+            </ul>
+            <a href="#contact" class="btn btn-azure mt-4">Azure Strategy</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card azure-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-microsoft display-1 text-azure mb-4 d-block"></i>
+              <div class="h5 text-white">Azure Hybrid Cloud</div>
+              <p class="text-white-50 small">Comprehensive governance and optimal regulatory compliance for highly regulated financial and industrial sectors.</p>
+            </div>
+          </div>
+        }
+
+        @if (activeCloud() === 'gcp') {
+          <div class="col-lg-6 cloud-details-content text-start animate-fade-in">
+            <div class="cloud-badge bg-gcp mb-3">Google Cloud Partner</div>
+            <h3 class="mb-3 text-gcp font-weight-bold">Google Cloud Platform: Big Data, Artificial Intelligence, and Innovation</h3>
+            <p>We take your data to the next level with the best analytical tools on the market. We build corporate data lakes with BigQuery, native Kubernetes orchestration with GKE, and agile development with Cloud Run. We enable Generative AI solutions using Vertex AI.</p>
+            <ul class="list-unstyled cloud-feature-list mt-4">
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Advanced Analytics:</strong> BigQuery, Dataproc, and Google Data Studio / Looker.</li>
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Artificial Intelligence:</strong> Vertex AI, AutoML, and natural language APIs.</li>
+              <li><i class="bi bi-check-circle-fill text-gcp me-2"></i> <strong>Modern Containers:</strong> Google Kubernetes Engine (GKE) and Cloud Run.</li>
+            </ul>
+            <a href="#contact" class="btn btn-gcp mt-4">Google Cloud Strategy</a>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="cloud-image-card gcp-card futuristic-3d-card shadow-lg p-5 rounded">
+              <i class="bi bi-google display-1 text-gcp mb-4 d-block"></i>
+              <div class="h5 text-white">GCP Big Data & AI</div>
+              <p class="text-white-50 small">Intelligent automation and agile orchestration to convert data into real business decisions.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>About ALFERNZ</p>
+      </div>
+      <div class="row gy-4">
+        <div class="col-lg-6 order-1 order-lg-2">
+          <img src="assets/img/about.jpg" class="img-fluid" alt="">
+        </div>
+        <div class="col-lg-6 order-2 order-lg-1 content">
+          <p class="fst-italic">
+            At ALFERNZ we combine strategy, engineering, and change management so teams adopt the cloud with confidence. We design multi-cloud architectures, automate the deployment of critical platforms, and transfer knowledge.
+          </p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check2-all"></i> <span><b>Our Mission:</b><br>To drive agile business models through secure, observable, and measurable cloud platforms.</span></li>
+            <li><i class="bi bi-check2-all"></i> <span><b>Our Vision:</b><br>To be the partner of choice for Latin American companies looking to scale digitally.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Services</h2>
+      <p>End-to-end solutions to plan, build, and operate your cloud platform.</p>
+    </div>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-item position-relative">
+            <div class="icon"><i class="bi bi-bezier2"></i></div>
+            <h3>Architecture &amp; Cloud Roadmap</h3>
+            <p>Workshops with business and IT teams to define use cases, dependencies, and a prioritized adoption plan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Contact</h2>
+      <p>Contact Us</p>
+    </div>
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row gy-4">
+        <div class="col-lg-8">
+          <form class="php-email-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate data-aos="fade-up" data-aos-delay="200">
+            <div class="row gy-4">
+              <div class="col-md-6">
+                <input type="text" formControlName="name" class="form-control" placeholder="Your Name" [ngClass]="{'is-invalid': isContactControlInvalid('name')}">
+              </div>
+              <div class="col-md-6">
+                <input type="email" formControlName="email" class="form-control" placeholder="Your Email" [ngClass]="{'is-invalid': isContactControlInvalid('email')}">
+              </div>
+              <div class="col-md-12">
+                <textarea formControlName="message" class="form-control" rows="6" placeholder="Message" [ngClass]="{'is-invalid': isContactControlInvalid('message')}"></textarea>
+              </div>
+              <div class="col-md-12 text-center">
+                <div class="loading" [class.d-block]="contactState === 'loading'">Loading</div>
+                <div class="error-message" [class.d-block]="contactState === 'error'">{{ contactMessage }}</div>
+                <div class="sent-message" [class.d-block]="contactState === 'success'">{{ contactMessage || 'Message sent successfully.' }}</div>
+                <button type="submit" [disabled]="contactState === 'loading'">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+}

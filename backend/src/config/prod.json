@@ -1,0 +1,29 @@
+{
+  "stage": "prod",
+  "sections": {
+    "inicio": {
+      "title": "ALFERNZ · Partners estratégicos",
+      "subtitle": "Habilitamos el core digital de empresas líderes en Perú.",
+      "ctaPrimary": "Hablar con un experto",
+      "ctaSecondary": "Casos reales"
+    },
+    "servicios": [
+      {
+        "name": "Modernización Core",
+          "description": "Migraciones complejas para banca, seguros y retail."
+      },
+      {
+        "name": "Gobierno y Seguridad",
+        "description": "Zero Trust, cumplimiento regulatorio y respuesta a incidentes."
+      },
+      {
+        "name": "FinOps Ejecutable",
+        "description": "Observabilidad + optimización financiera continua."
+      }
+    ],
+    "equipo": [
+      { "name": "Renato Bustamante", "role": "CIO Advisor" },
+      { "name": "Valeria Quiroz", "role": "Head of Cloud Ops" }
+    ]
+  }
+}

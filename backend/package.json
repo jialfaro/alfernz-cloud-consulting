@@ -1,0 +1,26 @@
+{
+  "name": "alfernz-serverless-backend",
+  "version": "1.0.0",
+  "description": "Serverless backend for ALFERNZ with contact/newsletter handling and dynamic content.",
+  "main": "src/handlers/contact.js",
+  "type": "commonjs",
+  "scripts": {
+    "start:local": "concurrently \"node src/services/gateway-service.js\" \"node src/services/contact-service.js\" \"node src/services/newsletter-service.js\" \"node src/services/content-service.js\" \"node src/services/chat-service.js\"",
+    "deploy:dev": "serverless deploy --stage dev",
+    "deploy:test": "serverless deploy --stage test",
+    "deploy:prod": "serverless deploy --stage prod",
+    "remove:dev": "serverless remove --stage dev"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.609.0",
+    "@aws-sdk/lib-dynamodb": "^3.609.0",
+    "@google/generative-ai": "^0.24.1",
+    "concurrently": "^10.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-http-proxy": "^2.1.2",
+    "mongoose": "^9.6.3",
+    "serverless": "^3.39.0"
+  }
+}

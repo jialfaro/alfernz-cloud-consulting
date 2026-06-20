@@ -1,0 +1,543 @@
+/* Cloud Selector Tab Styles */
+.cloud-tab-nav {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+}
+
+.cloud-tab-btn {
+  border: none;
+  background: transparent;
+  color: #a0aec0;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 30px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &.active {
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Specific Active States for each cloud branding */
+  &.aws-btn.active {
+    background: linear-gradient(135deg, #ff9900, #ff5500);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &.azure-btn.active {
+    background: linear-gradient(135deg, #0089d6, #00529b);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &.gcp-btn.active {
+    background: linear-gradient(135deg, #4285f4, #0f9d58);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Details area transitions */
+.cloud-details-content {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.cloud-image-card {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Cloud Badges & Colors */
+.cloud-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+  &.bg-aws { background: #ff9900; }
+  &.bg-azure { background: #0089d6; }
+  &.bg-gcp { background: #4285f4; }
+}
+
+.text-aws { color: #ff9900 !important; }
+.text-azure { color: #0089d6 !important; }
+.text-gcp { color: #4285f4 !important; }
+
+/* Cloud Details Cards */
+.cloud-image-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  &.aws-card { border-color: rgba(255, 153, 0, 0.2); }
+  &.azure-card { border-color: rgba(0, 137, 214, 0.2); }
+  &.gcp-card { border-color: rgba(66, 133, 244, 0.2); }
+}
+
+/* Buttons specifically branded */
+.btn-aws {
+  background: #ff9900;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.75rem;
+  border-radius: 4px;
+  &:hover {
+    background: #e68a00;
+    color: #fff;
+  }
+}
+.btn-azure {
+  background: #0089d6;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.75rem;
+  border-radius: 4px;
+  &:hover {
+    background: #0077c5;
+    color: #fff;
+  }
+}
+.btn-gcp {
+  background: #4285f4;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.75rem;
+  border-radius: 4px;
+  &:hover {
+    background: #3370d4;
+    color: #fff;
+  }
+}
+
+.cloud-feature-list li {
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Sponsored Ads Banner Style */
+.ad-banner-wrapper {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2) !important;
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  .ad-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-bottom-left-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Admin Dashboard Telemetry Full-Screen Glass Overlay */
+.admin-db-panel-section {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9990 !important;
+  overflow-y: auto !important;
+  background: rgba(3, 7, 18, 0.88) !important;
+  backdrop-filter: blur(24px) !important;
+  animation: slideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding: 40px 0;
+
+  .card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.spin {
+  animation: rotation 1s infinite linear;
+}
+
+@keyframes rotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(356deg); }
+}
+
+.btn-xs {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.75rem;
+}
+
+/* Futuristic Styling variables & keyframes */
+:root {
+  --neon-cyan: #00f3ff;
+  --neon-violet: #8b5cf6;
+  --neon-pink: #ff007f;
+  --neon-emerald: #10b981;
+  --bg-dark-glass: rgba(15, 23, 42, 0.75);
+  --border-neon: 1px solid rgba(0, 243, 255, 0.25);
+  --glow-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+/* 3D Isometric Card Effect */
+.futuristic-3d-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px);
+  transform-style: preserve-3d;
+  background: var(--bg-dark-glass);
+  backdrop-filter: blur(12px);
+  border: var(--border-neon);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 243, 255, 0.1),
+      transparent
+    );
+    transform: skewX(-15deg);
+    transition: 0.75s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: perspective(1000px) rotateX(4deg) rotateY(-4deg) translateZ(10px);
+    border-color: var(--neon-cyan);
+    box-shadow: 
+      0 15px 35px rgba(0, 0, 0, 0.4),
+      0 0 15px rgba(0, 243, 255, 0.25);
+    
+    &::before {
+      left: 120%;
+    }
+  }
+}
+
+/* Cyberpunk grid overlay animation for sections */
+.grid-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Neon Glow badge */
+.badge-neon {
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.badge-neon-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--neon-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.badge-neon-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Telemetry Dashboard Controls */
+.telemetry-card {
+  background: rgba(10, 15, 30, 0.85) !important;
+  border: 1px solid rgba(99, 102, 241, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(99, 102, 241, 0.05);
+  backdrop-filter: blur(16px);
+  
+  .card-header {
+    background: linear-gradient(90deg, #1e1b4b, #0f172a) !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2) !important;
+  }
+}
+
+.telemetry-table {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  
+  tr {
+    background: transparent !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+  }
+  
+  td, th {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border-bottom-color: rgba(99, 102, 241, 0.15) !important;
+  }
+  
+  tbody tr:hover {
+    background: rgba(99, 102, 241, 0.05) !important;
+  }
+}
+
+/* Tech Progress bar */
+.tech-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  
+  .tech-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+    box-shadow: 0 0 8px var(--neon-cyan);
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Scanline visual overlay effect */
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Header link highlight for Admin DB */
+.admin-db-link {
+  color: #10b981 !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 6px 12px !important;
+  border-radius: 30px;
+  margin-left: 10px;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: #10b981 !important;
+  }
+}
+
+/* Futuristic Consulting overrides for icon boxes */
+.hero .icon-box {
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 243, 255, 0.25) !important;
+  border-radius: 12px !important;
+  padding: 24px 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.3s ease !important;
+  
+  i {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.6) !important;
+  }
+  
+  h3 a {
+    color: #fff !important;
+    font-weight: 700 !important;
+  }
+  
+  p {
+    color: #94a3b8 !important;
+  }
+  
+  &:hover {
+    transform: translateY(-5px) scale(1.03) !important;
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.2) !important;
+  }
+}
+
+/* Futuristic styling for services cards */
+.services .service-item {
+  background: rgba(15, 23, 42, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  
+  .icon i {
+    color: var(--neon-violet) !important;
+    text-shadow: 0 0 8px rgba(139, 92, 246, 0.5) !important;
+  }
+  
+  h3 {
+    color: #fff !important;
+    font-weight: 700 !important;
+  }
+  
+  p {
+    color: #cbd5e1 !important;
+  }
+  
+  &:hover {
+    transform: translateY(-8px) !important;
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.15) !important;
+    
+    .icon i {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.8) !important;
+    }
+  }
+}
+
+/* Cloud ecosystems active panel adjustments */
+.cloud-ecosystem-section {
+  position: relative;
+  background: #020617 !important;
+  color: #fff !important;
+  
+  .section-title h2 {
+    color: #fff !important;
+  }
+  
+  p {
+    color: #cbd5e1 !important;
+  }
+}
+
+/* Custom glow animations */
+@keyframes neonPulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 243, 255, 0.5)); }
+  50% { filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.8)); }
+}
+
+/* === Admin Floating Action Button (Bottom-Left) === */
+.admin-fab {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #0f172a, #064e3b);
+  color: #10b981;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 15px rgba(16, 185, 129, 0.3),
+    inset 0 0 10px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: adminPulse 2.5s infinite ease-in-out;
+
+  &:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.5), inset 0 0 15px rgba(16, 185, 129, 0.3);
+    color: #fff;
+  }
+
+  &--open {
+    background: linear-gradient(135deg, #451a03, #d97706);
+    border-color: rgba(217, 119, 6, 0.6);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.4);
+    animation: none;
+
+    &:hover {
+      box-shadow: 0 0 25px rgba(217, 119, 6, 0.6);
+      transform: scale(1.1) rotate(-15deg);
+    }
+  }
+}
+
+@keyframes adminPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.3), 0 0 0 0 rgba(16, 185, 129, 0.2); }
+  50% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.3), 0 0 0 12px rgba(16, 185, 129, 0); }
+}
+
+
+

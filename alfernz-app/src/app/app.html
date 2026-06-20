@@ -1,0 +1,246 @@
+@if (language() === 'es') {
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="/" class="logo d-flex align-items-center me-auto me-lg-0">
+        <span class="logo-mark">
+          <img src="assets/img/logos/Logo1.png" alt="ALFERNZ logo">
+        </span>
+        <span class="logo-copy">
+          <strong>ALFERNZ</strong>
+          <small>Estrategia en la nube</small>
+        </span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#inicio" class="active">Inicio<br></a></li>
+          <li><a href="#acerca">Acerca de</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="language-switch">
+        <button type="button" [class.active]="language() === 'es'" (click)="setLanguage('es')">ES</button>
+        <span>/</span>
+        <button type="button" [class.active]="language() === 'en'" (click)="setLanguage('en')">EN</button>
+      </div>
+
+      <a class="btn-getstarted" href="#acerca">Empezar</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- MongoDB Admin Panel Microfrontend -->
+    @if (showAdminDashboard()) {
+      <app-admin-mfe [language]="language()" (close)="toggleAdminDashboard()"></app-admin-mfe>
+    }
+
+    <!-- Consulting Services Microfrontend -->
+    <app-consulting-mfe [language]="language()"></app-consulting-mfe>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 footer-about">
+            <a href="/" class="logo d-flex align-items-center">
+              <span class="logo-mark">
+                <img src="assets/img/logos/Logo1.png" alt="ALFERNZ logo">
+              </span>
+              <span class="logo-copy">
+                <strong>ALFERNZ</strong>
+                <small>Estrategia en la nube</small>
+              </span>
+            </a>
+            <div class="footer-contact pt-3">
+              <p>AAHH. Las Lomas Mz E1 Lote 02</p>
+              <p>Ventanilla, CL 15125</p>
+              <p class="mt-3"><strong>Teléfono:</strong> <span>+51974221535</span></p>
+              <p><strong>Correo:</strong> <span>jaimealfarosalazar@gmail.com</span></p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 footer-links">
+            <h4>Enlaces útiles</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="#inicio"> Inicio</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#acerca"> Acerca de</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#servicios"> Servicios</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#"> Términos de Servicio</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#"> Política de Privacidad</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-12 footer-newsletter">
+            <h4>ALFERNZ Cloud Advisory</h4>
+            <p>Estrategia, Ingeniería y Operación Cloud de punta a punta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <div class="container text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">ALFERNZ</strong> <span>All Rights Reserved</span></p>
+        <div class="credits">
+          Designed by <a href="#">ALFERNZ</a> Distributed by <a href="#">ALFERNZ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Admin Portal FAB Button (Bottom-Left) -->
+  <button
+    type="button"
+    class="admin-fab"
+    [class.admin-fab--open]="showAdminDashboard()"
+    (click)="toggleAdminDashboard()"
+    [attr.aria-label]="language() === 'es' ? 'Abrir portal de administración' : 'Open administration portal'"
+    id="admin-fab-toggle">
+    <i class="bi" [ngClass]="showAdminDashboard() ? 'bi-shield-slash-fill' : 'bi-shield-lock-fill'"></i>
+  </button>
+
+  <!-- AI Chat Assistant MFE -->
+  <app-chat-mfe [language]="language()"></app-chat-mfe>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader" data-timeout="500"></div>
+
+} @else {
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="/" class="logo d-flex align-items-center me-auto me-lg-0">
+        <span class="logo-mark">
+          <img src="assets/img/logos/Logo1.png" alt="ALFERNZ logo">
+        </span>
+        <span class="logo-copy">
+          <strong>ALFERNZ</strong>
+          <small>Cloud strategy</small>
+        </span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#home" class="active">Home<br></a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="language-switch">
+        <button type="button" [class.active]="language() === 'es'" (click)="setLanguage('es')">ES</button>
+        <span>/</span>
+        <button type="button" [class.active]="language() === 'en'" (click)="setLanguage('en')">EN</button>
+      </div>
+
+      <a class="btn-getstarted" href="#about">Get started</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- MongoDB Admin Panel Microfrontend (English) -->
+    @if (showAdminDashboard()) {
+      <app-admin-mfe [language]="language()" (close)="toggleAdminDashboard()"></app-admin-mfe>
+    }
+
+    <!-- Consulting Services Microfrontend (English) -->
+    <app-consulting-mfe [language]="language()"></app-consulting-mfe>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 footer-about">
+            <a href="/" class="logo d-flex align-items-center">
+              <span class="logo-mark">
+                <img src="assets/img/logos/Logo1.png" alt="ALFERNZ logo">
+              </span>
+              <span class="logo-copy">
+                <strong>ALFERNZ</strong>
+                <small>Cloud strategy</small>
+              </span>
+            </a>
+            <div class="footer-contact pt-3">
+              <p>AAHH. Las Lomas Mz E1 Lote 02</p>
+              <p>Ventanilla, CL 15125</p>
+              <p class="mt-3"><strong>Phone:</strong> <span>+51974221535</span></p>
+              <p><strong>Email:</strong> <span>jaimealfarosalazar@gmail.com</span></p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="#home"> Home</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#about"> About</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#services"> Services</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#"> Terms of Service</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="#"> Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-12 footer-newsletter">
+            <h4>ALFERNZ Cloud Advisory</h4>
+            <p>End-to-end cloud roadmap, orchestration, and continuous SRE.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <div class="container text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">ALFERNZ</strong> <span>All Rights Reserved</span></p>
+        <div class="credits">
+          Designed by <a href="#">ALFERNZ</a> Distributed by <a href="#">ALFERNZ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Admin Portal FAB Button (Bottom-Left) -->
+  <button
+    type="button"
+    class="admin-fab"
+    [class.admin-fab--open]="showAdminDashboard()"
+    (click)="toggleAdminDashboard()"
+    [attr.aria-label]="language() === 'es' ? 'Abrir portal de administración' : 'Open administration portal'"
+    id="admin-fab-toggle-en">
+    <i class="bi" [ngClass]="showAdminDashboard() ? 'bi-shield-slash-fill' : 'bi-shield-lock-fill'"></i>
+  </button>
+
+  <!-- AI Chat Assistant MFE -->
+  <app-chat-mfe [language]="language()"></app-chat-mfe>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader" data-timeout="500"></div>
+}
